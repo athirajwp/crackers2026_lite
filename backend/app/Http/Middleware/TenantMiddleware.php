@@ -19,6 +19,13 @@ class TenantMiddleware
         }
 
         try {
+            // Failsafe: Ensure SQLite database file exists if using sqlite connection
+            $dbPath = database_path('database.sqlite');
+            if (!file_exists($dbPath)) {
+                @mkdir(dirname($dbPath), 0775, true);
+                @touch($dbPath);
+            }
+
             $defaultConn = config('database.default');
 
             // 1. Identify the active company
