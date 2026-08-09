@@ -15,8 +15,15 @@ const dest = path.join(__dirname, '../backend/resources/views/react.blade.php');
 
 try {
   if (fs.existsSync(source)) {
-    fs.copyFileSync(source, dest);
-    console.log('Successfully copied index.html to react.blade.php');
+    let content = fs.readFileSync(source, 'utf8');
+
+    // Replace asset path URLs with Laravel asset() helper function for production CDN/domain safety
+    content = content.replace(/(src|href)="\/build\/([^"]+)"/g, (match, attr, filePath) => {
+      return `${attr}="{{ asset('build/${filePath}') }}"`;
+    });
+
+    fs.writeFileSync(dest, content, 'utf8');
+    console.log('Successfully copied index.html to react.blade.php with Laravel asset() paths.');
   } else {
     console.error('Source index.html not found at: ' + source);
   }

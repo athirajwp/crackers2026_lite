@@ -167,8 +167,8 @@
         100% { transform: translateX(-100%); }
       }
     </style>
-    <script type="module" crossorigin src="/build/assets/index-DyzEEhek.js"></script>
-    <link rel="stylesheet" crossorigin href="/build/assets/index-XMbzeq7j.css">
+    <script type="module" crossorigin src="{{ asset('build/assets/index-DyzEEhek.js') }}"></script>
+    <link rel="stylesheet" crossorigin href="{{ asset('build/assets/index-XMbzeq7j.css') }}">
   </head>
   <body class="bg-slate-50 text-slate-800 font-sans">
     <div id="root"></div>
